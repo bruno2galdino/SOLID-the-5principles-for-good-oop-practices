@@ -2,24 +2,24 @@
 
 namespace src;
 
-use src\Email;
+use src\interfaces\IMensagemToken;
 
 class Mensageiro {
 
     private $canal;
 
-    public function getCanal(): string {
+    public function __construct(IMensagemToken $canal ){
+        $this->setCanal($canal);
+    }
+
+    public function getCanal(): IMensagemToken {
         return $this->canal;
     }
 
-    public function setCanal(string $canal):void{
+    public function setCanal(IMensagemToken $canal):void{
         $this->canal = $canal;
     }
     public function enviarToken(): void {
-        $classe = '\src\\'.ucfirst($this->getCanal());
-        echo $classe;
-        echo '<br>';
-        $obj = new $classe;
-        $obj->enviar();
+        $this->getCanal()->enviar();
     }
 }
